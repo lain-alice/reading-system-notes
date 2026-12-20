@@ -43,7 +43,21 @@ reading-notes/
 5. 앱에서 가입·로그인한 뒤, 노션 기록을 넣으려면 `supabase/notion-seed.sql`의 이메일을
    내 가입 이메일로 바꿔 SQL Editor에서 실행합니다.
 
-배포: `npm run build` → `dist/` 폴더를 Vercel·Netlify·Cloudflare Pages 등에 올리면 됩니다.
+### Vercel에 배포하기
+
+1. Vercel에서 이 리포를 Import 하고 **Root Directory**를 `vite-supabase`로 지정합니다
+   (Framework는 Vite로 자동 인식).
+2. **Settings → Environment Variables**에 `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`를 넣습니다.
+   `VITE_`로 시작하는 값은 빌드할 때 JS 파일에 그대로 박히므로 **공개해도 되는 키(anon / publishable)만** 넣습니다.
+   데이터는 RLS가 지킵니다. `service_role` 키는 절대 넣지 않습니다.
+3. `main`에 push하면 자동으로 다시 배포됩니다.
+4. `vercel.json`의 rewrite는 `/library` 같은 주소에서 새로고침해도 `index.html`을 돌려주게 합니다.
+   (페이지 이동은 브라우저의 react-router가 처리하므로, 서버에는 실제 `/library` 파일이 없습니다.)
+5. Supabase **Authentication → URL Configuration**의 Site URL을 배포 주소로 바꿔 두면
+   가입 확인 메일의 링크가 배포된 사이트로 연결됩니다.
+
+Next.js + SQLite 버전은 Vercel처럼 서버리스 환경에서는 DB 파일이 유지되지 않아 배포에 맞지 않습니다
+(로컬 학습용, 또는 디스크가 있는 서버·Turso 같은 원격 SQLite로 바꿔야 함).
 
 ## ② Next.js + SQLite 실행하기
 
