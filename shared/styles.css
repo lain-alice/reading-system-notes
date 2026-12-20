@@ -110,6 +110,19 @@ h1, h2, h3, h4, p { margin: 0; }
 
 .field { display: grid; gap: 4px; }
 .field label { font-size: 13px; color: var(--gray); }
+.field-error { font-size: 13px; color: #b3261e; }
+.field input[aria-invalid="true"] { border-bottom: 2px solid #b3261e; }
+
+/* 비밀번호 칸: 오른쪽 끝에 눈 버튼을 겹쳐 올린다 */
+.pw-input { position: relative; }
+.pw-input input { padding-right: 44px; }
+.pw-input input::-ms-reveal { display: none; }   /* Edge 자체 눈 버튼과 겹치지 않게 */
+.pw-toggle {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 44px;
+  display: grid; place-items: center;
+  background: none; border: 0; color: var(--gray); cursor: pointer;
+}
+.pw-toggle:hover, .pw-toggle[aria-pressed="true"] { color: var(--ink); }
 input, select, textarea {
   width: 100%; min-height: 42px; padding: 8px 10px;
   background: var(--card); border: 0; border-bottom: 1px solid var(--ink);   /* 밑줄 한 줄만: 노트에 적는 느낌 */
