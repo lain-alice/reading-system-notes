@@ -1,0 +1,22 @@
+{
+  "_comment": "노션 Reading System에서 옮긴 책과 읽기 작업(2026-12-20 기준). 개인 일기는 공개 저장소라 넣지 않았습니다. id는 노션 페이지 id를 UUID 형식으로 바꾼 것.",
+  "books": [
+    {"id":"3d6dfcd6-c10a-8086-ab0a-d61d72f5a150","title":"우리가 빛의 속도로 갈 수 없다면","author":"김초엽","publisher":"","status":"대여중","created_at":"2026-09-09T20:33:02Z"},
+    {"id":"3d6dfcd6-c10a-8026-b129-d4a46f6a5006","title":"살육에 이르는 병","author":"아비코 다케마루","publisher":"","status":"소장","created_at":"2026-09-09T20:31:46Z"},
+    {"id":"3d6dfcd6-c10a-8020-9c00-edd5030552fa","title":"명탐정의 창자","author":"시라이 도모유키","publisher":"","status":"소장","created_at":"2026-09-09T20:30:55Z"},
+    {"id":"3d6dfcd6-c10a-8037-b296-f2e501c8919a","title":"엘리펀트 헤드","author":"시라이 도모유키","publisher":"","status":"소장","created_at":"2026-09-09T20:22:42Z"},
+    {"id":"3bcdfcd6-c10a-8040-a914-e5c56a9e1379","title":"도쿄 킷사텐 여행 : 존 레넌에서 하루키까지 예술가들의 문화 살롱","author":"최민지","publisher":"","status":"반납완료","created_at":"2026-08-14T12:37:15Z"},
+    {"id":"3bcdfcd6-c10a-80b5-a435-c573a890efd4","title":"이세계 피크닉","author":"미야자와 이오리","publisher":"","status":"소장","created_at":"2026-08-14T12:24:26Z"}
+  ],
+  "tasks": [
+    {"id":"3bcdfcd6-c10a-80f1-81f2-d6fad4bac2c9","book_id":"3bcdfcd6-c10a-8040-a914-e5c56a9e1379","name":"도쿄 킷사텐 여행 : 존 레넌에서 하루키까지 예술가들의 문화 살롱 읽기","status":"중단","start_date":"2026-08-15","end_date":null,"memo":"","created_at":"2026-08-14T12:38:09Z"},
+    {"id":"3bcdfcd6-c10a-80f3-ada1-f05cc3374fe0","book_id":"3bcdfcd6-c10a-80b5-a435-c573a890efd4","name":"이세계 피크닉 읽기","status":"진행중","start_date":"2026-08-14","end_date":null,"memo":"","created_at":"2026-08-14T12:31:04Z"},
+    {"id":"3bedfcd6-c10a-80d5-b641-f2d686c7f5ab","book_id":"3d6dfcd6-c10a-8026-b129-d4a46f6a5006","name":"살육에 이르는 병 읽기","status":"완료","start_date":"2026-08-01","end_date":null,"memo":"","created_at":"2026-08-16T01:29:03Z"},
+    {"id":"3d6dfcd6-c10a-8009-9907-dd87804241c1","book_id":"3d6dfcd6-c10a-8020-9c00-edd5030552fa","name":"명탐정의 창자 읽기","status":"완료","start_date":"2026-09-05","end_date":"2026-09-05","memo":"","created_at":"2026-09-09T20:34:33Z"},
+    {"id":"3d6dfcd6-c10a-8065-ab6b-c871b2b485b6","book_id":"3d6dfcd6-c10a-8037-b296-f2e501c8919a","name":"엘리펀트 헤드 읽기","status":"완료","start_date":"2026-08-29","end_date":"2026-08-29","memo":"","created_at":"2026-09-09T20:33:35Z"},
+    {"id":"3d6dfcd6-c10a-80c1-95c5-c650a11379a3","book_id":"3d6dfcd6-c10a-8086-ab0a-d61d72f5a150","name":"우리가 빛의 속도로 갈 수 없다면 읽기","status":"진행중","start_date":"2026-09-10","end_date":null,"memo":"","created_at":"2026-09-09T20:36:19Z"}
+  ],
+  "journal": [],
+  "reviews": [],
+  "quotes": []
+}

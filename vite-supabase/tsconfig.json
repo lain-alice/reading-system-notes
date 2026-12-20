@@ -1,0 +1,19 @@
+{
+  // TypeScript 컴파일러 설정. Vite가 실제 변환을 하므로 tsc는 "타입 검사"만 합니다(noEmit).
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",   // 번들러(Vite)가 import를 해석하는 방식에 맞춤
+    "jsx": "react-jsx",              // JSX를 React 17+ 방식으로 (import React 불필요)
+    "strict": true,                  // 엄격 모드: null 가능성 등을 꼼꼼히 검사
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "types": ["vite/client"]         // import.meta.env 타입
+  },
+  "include": ["src"]
+}
