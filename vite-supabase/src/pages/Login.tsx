@@ -35,7 +35,15 @@ export default function Login() {
     }
 
     const { error } = isSignup
-      ? await supabase.auth.signUp({ email, password })
+      ? await supabase.auth.signUp({
+          email,
+          password,
+          // 인증 메일의 링크를 누른 뒤 돌아올 주소. 지금 열려 있는 사이트 주소를 넣어서
+          // 로컬(localhost:5173)에서 가입하면 로컬로, 배포 사이트에서 가입하면 배포 사이트로 돌아옵니다.
+          // 단, 이 주소가 Supabase 대시보드 Authentication → URL Configuration 의
+          // "Redirect URLs" 목록에 없으면 무시되고 "Site URL"로 갑니다(아무 사이트로나 보내지 못하게 막는 장치).
+          options: { emailRedirectTo: window.location.origin },
+        })
       : await supabase.auth.signInWithPassword({ email, password });
     if (error) setMessage(error.message);
     else if (isSignup) setMessage("가입했어요. 확인 메일이 오면 링크를 누른 뒤 로그인하세요.");

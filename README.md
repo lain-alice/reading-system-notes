@@ -53,8 +53,12 @@ reading-notes/
 3. `main`에 push하면 자동으로 다시 배포됩니다.
 4. `vercel.json`의 rewrite는 `/library` 같은 주소에서 새로고침해도 `index.html`을 돌려주게 합니다.
    (페이지 이동은 브라우저의 react-router가 처리하므로, 서버에는 실제 `/library` 파일이 없습니다.)
-5. Supabase **Authentication → URL Configuration**의 Site URL을 배포 주소로 바꿔 두면
-   가입 확인 메일의 링크가 배포된 사이트로 연결됩니다.
+5. Supabase **Authentication → URL Configuration**을 설정합니다. 안 하면 가입 확인 메일의 링크가
+   기본값인 `http://localhost:3000`으로 가서 "사이트에 연결할 수 없음"이 뜹니다.
+   - **Site URL**: 배포 주소 (예: `https://reading-notes-beige.vercel.app`)
+   - **Redirect URLs**: 배포 주소와 `http://localhost:5173` 둘 다 추가
+   가입할 때 코드가 `emailRedirectTo: window.location.origin`을 보내므로, 목록에 있는 주소라면
+   가입한 그 사이트로 돌아옵니다.
 
 Next.js + SQLite 버전은 Vercel처럼 서버리스 환경에서는 DB 파일이 유지되지 않아 배포에 맞지 않습니다
 (로컬 학습용, 또는 디스크가 있는 서버·Turso 같은 원격 SQLite로 바꿔야 함).
