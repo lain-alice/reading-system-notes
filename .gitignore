@@ -6,3 +6,4 @@ dist/
 *.db-*
 next-env.d.ts
 *.tsbuildinfo
+desktop/release/

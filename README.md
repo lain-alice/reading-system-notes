@@ -11,7 +11,8 @@ reading-notes/
 │   ├── styles.css          디자인 (스위스 스타일 × 책·노트)
 │   └── notion-seed.json    노션에서 옮긴 기록
 ├── vite-supabase/          ① Vite + React + TypeScript + Supabase
-└── next-sqlite/            ② Next.js + Node.js + SQLite
+├── next-sqlite/            ② Next.js + Node.js + SQLite
+└── desktop/                ①을 Electron 으로 감싼 맥 데스크탑 앱
 ```
 
 ## 기능 (두 앱 공통)
@@ -62,6 +63,22 @@ reading-notes/
 
 Next.js + SQLite 버전은 Vercel처럼 서버리스 환경에서는 DB 파일이 유지되지 않아 배포에 맞지 않습니다
 (로컬 학습용, 또는 디스크가 있는 서버·Turso 같은 원격 SQLite로 바꿔야 함).
+
+### 데스크탑 앱으로 만들기 (Electron)
+
+`desktop/`은 ①의 빌드 결과를 창에 담는 그릇입니다. 화면 코드는 따로 없고, 데이터도 같은 Supabase에 저장됩니다.
+먼저 `vite-supabase`에서 `npm install`과 `.env` 설정을 마쳐야 합니다(`.env` 값은 빌드할 때 들어갑니다).
+
+```bash
+cd desktop
+npm install
+npm start        # 웹 앱을 빌드하고 데스크탑 창으로 실행
+npm run dist     # 설치 파일 만들기 → desktop/release/*.dmg
+```
+
+- 화면을 고치면서 볼 때: `vite-supabase`에서 `npm run dev`를 켜 두고, 다른 터미널의 `desktop`에서 `npm run dev`
+- 화면을 고친 뒤 설치된 앱에도 반영하려면 `npm run dist`로 다시 만들어 설치합니다(웹과 달리 자동 배포되지 않음)
+- 애플 개발자 인증서로 서명하지 않은 개인용 앱입니다. 다른 맥에 보내면 보안 경고가 뜹니다
 
 ## ② Next.js + SQLite 실행하기
 

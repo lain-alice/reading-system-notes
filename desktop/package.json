@@ -1,0 +1,46 @@
+{
+  "name": "reading-notes-desktop",
+  "productName": "Reading Notes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "독서노트 데스크탑 앱 (vite-supabase 를 Electron 으로 감싼 버전)",
+  "author": "lain-alice",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lain-alice/reading-system-notes.git",
+    "directory": "desktop"
+  },
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "build:web": "npm --prefix ../vite-supabase run build",
+    "start": "npm run build:web && electron .",
+    "dev": "electron . --dev",
+    "dist": "npm run build:web && electron-builder --publish never"
+  },
+  "build": {
+    "appId": "io.github.lain-alice.reading-notes",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      {
+        "from": "../vite-supabase/dist",
+        "to": "renderer"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg"
+      ],
+      "identity": "-",
+      "hardenedRuntime": false
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
