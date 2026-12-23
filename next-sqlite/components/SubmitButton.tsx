@@ -9,16 +9,17 @@
 import { useFormStatus } from "react-dom";
 import type { ReactNode } from "react";
 
-export default function SubmitButton({ children, className = "btn primary", confirm }: {
+export default function SubmitButton({ children, className = "btn primary", confirm, disabled = false }: {
   children: ReactNode;
   className?: string;
   confirm?: string;          // 있으면 누를 때 확인창을 띄움(삭제 버튼용)
+  disabled?: boolean;        // 입력값이 잘못됐을 때 등, 제출 중이 아니어도 잠그고 싶을 때
 }) {
   const { pending } = useFormStatus();
   return (
     <button
       className={className}
-      disabled={pending}
+      disabled={pending || disabled}
       onClick={(e) => {
         // 확인창에서 "취소"를 누르면 폼 제출 자체를 막음
         if (confirm && !window.confirm(confirm)) e.preventDefault();

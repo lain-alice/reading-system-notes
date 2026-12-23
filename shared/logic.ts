@@ -34,6 +34,15 @@ export function stars(n: number): string {
   return "★".repeat(r) + "☆".repeat(5 - r);
 }
 
+/** 읽기 작업의 기간 표시. 시작일 없이 완료일만 있는 기록도 있어서 빈 쪽은 "?"로 보여 줍니다. */
+export function taskPeriod(t: Task): string {
+  if (!t.start_date && !t.end_date) return "시작 전";
+  return `${formatDate(t.start_date) || "?"} → ${formatDate(t.end_date)}`;
+}
+
+/** 완료일이 시작일보다 빠르면 true. "YYYY-MM-DD"는 글자 순서가 곧 날짜 순서라 그냥 비교해도 됩니다. */
+export const isReversed = (start: string | null, end: string | null) => !!start && !!end && end < start;
+
 export const isClosed = (t: Task) => t.status === "완료" || t.status === "중단";
 
 /** 책 한 권의 평균 별점 (노션 Book DB의 "평점(숫자)" 롤업과 같은 계산) */

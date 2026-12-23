@@ -18,8 +18,8 @@ import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
-import { BOOK_STATUSES, TASK_STATUSES, type BookStatus, type EntryKind, type TaskStatus } from "@/shared/types";
-import { today } from "@/shared/logic";
+import { BOOK_STATUSES, TASK_STATUSES, type BookStatus, type EntryKind, type Task, type TaskStatus } from "@/shared/types";
+import { isClosed, isReversed, today } from "@/shared/logic";
 
 /** FormData 에서 문자열 하나 꺼내기(없으면 ""). 서버로 오는 값은 항상 의심하고 정리합니다. */
 const str = (fd: FormData, key: string) => String(fd.get(key) ?? "").trim();
@@ -76,8 +76,22 @@ export async function moveTask(taskId: string, status: TaskStatus) {
   } else if (status === "완료" || status === "중단") {
     db.prepare("update tasks set status = ?, end_date = ? where id = ?").run(status, d, taskId);
   } else {
-    db.prepare("update tasks set status = ? where id = ?").run(status, taskId);
+    // "읽기 전으로": 아직 시작하지 않은 상태이므로 날짜도 함께 비움
+    db.prepare("update tasks set status = ?, start_date = null, end_date = null where id = ?").run(status, taskId);
   }
+  refresh();
+}
+
+/** 시작일·완료일 직접 수정. 화면에서 이미 검사하지만, 서버로 오는 값은 여기서 한 번 더 확인합니다. */
+export async function updateTaskDates(taskId: string, formData: FormData) {
+  const task = db.prepare("select * from tasks where id = ?").get(taskId) as Task | undefined;
+  if (!task || task.status === "할 일") return;
+  const closed = isClosed(task);
+  const start = str(formData, "start_date") || null;          // 빈 칸은 null 로 저장
+  const end = closed ? str(formData, "end_date") || null : null;
+  const valid = (d: string | null) => d === null || /^\d{4}-\d{2}-\d{2}$/.test(d);
+  if (!valid(start) || !valid(end) || isReversed(start, end) || (!closed && !start)) return;
+  db.prepare("update tasks set start_date = ?, end_date = ? where id = ?").run(start, end, taskId);
   refresh();
 }
 

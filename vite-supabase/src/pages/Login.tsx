@@ -14,6 +14,7 @@ export default function Login() {
   const [confirmTouched, setConfirmTouched] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [sending, setSending] = useState(false); // 요청을 보내고 답을 기다리는 중인가?
   // useRef: 화면을 다시 그리지 않고 DOM 요소를 붙잡아 두는 상자. 여기선 포커스를 옮기려고 씁니다.
   const confirmRef = useRef<HTMLInputElement>(null);
 
@@ -34,6 +35,7 @@ export default function Login() {
       return;
     }
 
+    setSending(true); // 버튼을 잠가서 엔터를 여러 번 쳐도 요청은 한 번만 나가게 함
     const { error } = isSignup
       ? await supabase.auth.signUp({
           email,
@@ -45,6 +47,7 @@ export default function Login() {
           options: { emailRedirectTo: window.location.origin },
         })
       : await supabase.auth.signInWithPassword({ email, password });
+    setSending(false);
     if (error) setMessage(error.message);
     else if (isSignup) setMessage("가입했어요. 확인 메일이 오면 링크를 누른 뒤 로그인하세요.");
     // 로그인에 성공하면 App의 onAuthStateChange 가 알아채고 화면을 바꿉니다.
@@ -91,7 +94,10 @@ export default function Login() {
           </div>
         )}
 
-        <button className="btn primary">{isSignup ? "가입하기" : "로그인"}</button>
+        {/* type 을 안 쓰면 submit 버튼. 폼 안에 submit 버튼이 있으면 입력칸에서 엔터를 쳐도 제출됩니다 */}
+        <button className="btn primary" disabled={sending}>
+          {sending ? "처리 중…" : isSignup ? "가입하기" : "로그인"}
+        </button>
         <button type="button" className="btn ghost" onClick={toggleMode}>
           {isSignup ? "이미 계정이 있어요" : "처음이면 가입하기"}
         </button>

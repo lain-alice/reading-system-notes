@@ -190,6 +190,10 @@ tr:hover td { background: var(--paper-2); }
 .task .name { font-weight: 700; display: block; }
 .task .meta { font-size: 13px; color: var(--gray); line-height: 20px; }
 .task .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.task-dates { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 8px; }
+.task-dates .field { flex: 1 1 130px; min-width: 0; }
+.task-dates input { min-height: 36px; padding: 4px 8px; font-size: 16px; }
+.task-dates .field-error, .task-dates .actions { flex-basis: 100%; margin-top: 0; }
 .empty { color: var(--gray); font-size: 14px; padding: 12px 0; }
 
 /* ---------- 9. 기록(일기·밑줄·리뷰) ---------- */
