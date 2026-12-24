@@ -2,6 +2,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import { registerServiceWorker } from "./pwa";
 import "./styles.css"; // CSS도 import 하면 Vite가 페이지에 넣어 줍니다
 
 createRoot(document.getElementById("root")!).render(
@@ -10,3 +11,5 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </StrictMode>,
 );
+
+registerServiceWorker();

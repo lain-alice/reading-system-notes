@@ -2,6 +2,7 @@
    가입할 때는 "비밀번호 확인" 칸을 하나 더 보여 주고, 두 값이 같을 때만 보냅니다. */
 import { useRef, useState, type FormEvent } from "react";
 import { supabase } from "../lib/supabase";
+import OfflineNotice from "../components/OfflineNotice";
 import PasswordInput from "../components/PasswordInput";
 
 export default function Login() {
@@ -65,6 +66,7 @@ export default function Login() {
     <div className="center-page">
       <form className="login form-stack" onSubmit={submit}>
         <h1>Reading<br />Notes</h1>
+        <OfflineNotice />
         <div className="field">
           <label htmlFor="email">이메일</label>
           <input id="email" type="email" required autoComplete="email"

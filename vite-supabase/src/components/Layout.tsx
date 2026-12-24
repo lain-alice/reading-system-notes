@@ -5,6 +5,7 @@
 import { Link, NavLink, Outlet } from "react-router";
 import { supabase } from "../lib/supabase";
 import { useLibrary } from "../lib/LibraryContext";
+import OfflineNotice from "./OfflineNotice";
 
 export default function Layout() {
   const { error } = useLibrary();
@@ -22,7 +23,8 @@ export default function Layout() {
           <button className="btn ghost small" onClick={() => supabase.auth.signOut()}>로그아웃</button>
         </nav>
       </header>
-      {error && <p className="notice error">오류: {error}</p>}
+      <OfflineNotice />
+      {error && navigator.onLine && <p className="notice error">오류: {error}</p>}
       <Outlet />
     </div>
   );

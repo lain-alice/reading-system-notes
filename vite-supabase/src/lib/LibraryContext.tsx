@@ -60,6 +60,20 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
     void reload();
   }, [reload]);
 
+  // 휴대폰에 설치한 앱은 며칠씩 켜진 채로 있고 새로고침 버튼도 없습니다.
+  // 그래서 앱으로 돌아왔을 때와 인터넷이 다시 연결됐을 때 최신 기록을 불러옵니다.
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState === "visible" && navigator.onLine) void reload();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("online", onVisible);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("online", onVisible);
+    };
+  }, [reload]);
+
   return <Ctx.Provider value={{ lib, error, reload, run, busy }}>{children}</Ctx.Provider>;
 }
 
