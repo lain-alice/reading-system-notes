@@ -23,6 +23,8 @@
 
   --font: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR",
           "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-title: "Newsreader", Georgia, serif;
+  --font-body: "Noto Serif KR", "AppleMyungjo", serif;
   --gutter: clamp(16px, 4vw, 48px);  /* 화면 폭에 따라 늘어나는 좌우 여백 */
   --line: 28px;                       /* 노트 줄 간격 = 본문 줄 높이 */
 }
@@ -60,9 +62,8 @@ h1, h2, h3, h4, p { margin: 0; }
   gap: 8px 32px; padding: 28px 0 14px;
   border-bottom: 3px solid var(--ink);
 }
-.wordmark { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
-.wordmark small { font-weight: 400; color: var(--gray); margin-left: 10px; font-size: 14px; letter-spacing: 0; }
-.nav { display: flex; gap: 22px; flex-wrap: wrap; font-size: 15px; }
+.wordmark { font-family: var(--font-title); font-size: 22px; font-weight: 600; letter-spacing: -0.03em; }
+.wordmark small { font-family: var(--font); font-weight: 400; color: var(--gray); margin-left: 10px; font-size: 14px; letter-spacing: 0; }
 .nav a { padding: 6px 0; border-bottom: 2px solid transparent; }
 .nav a[aria-current="page"], .nav a.active { border-bottom-color: var(--ink); font-weight: 700; text-decoration: none; }
 
@@ -203,6 +204,7 @@ tr:hover td { background: var(--paper-2); }
 .entry .when b { display: block; color: var(--ink); font-weight: 700; }
 .entry .book { font-size: 13px; color: var(--gray); }
 .entry h4 { font-size: 17px; font-weight: 700; }
+.entry h4, .entry p.body, .entry blockquote { font-family: var(--font-body); }
 .entry p.body { white-space: pre-wrap; }
 .entry blockquote { margin: 0; font-size: 19px; line-height: 30px; font-weight: 600; letter-spacing: -0.01em; }
 .entry blockquote::before { content: "“"; }
@@ -230,4 +232,4 @@ tr:hover td { background: var(--paper-2); }
 .muted { color: var(--gray); }
 .center-page { min-height: 100vh; display: grid; place-items: center; padding: var(--gutter); }
 .login { width: min(420px, 100%); border-top: 3px solid var(--ink); padding-top: 16px; }
-.login h1 { font-size: 44px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin-bottom: 24px; }
+.login h1 { font-family: var(--font-title); font-size: 44px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; margin-bottom: 24px; }

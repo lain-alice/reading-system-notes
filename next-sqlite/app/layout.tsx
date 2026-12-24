@@ -11,6 +11,7 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import "./globals.css";
+import Link from "next/link";
 
 export const metadata: Metadata = { title: "Reading Notes" };
 
@@ -22,11 +23,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ko">
       <head>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@600&family=Noto+Serif+KR:wght@400;600;700&display=swap" />
       </head>
       <body>
         <div className="shell">
           <header className="masthead">
-            <div className="wordmark">Reading Notes<small>Next.js · SQLite</small></div>
+                        <Link href="/library" className="wordmark">Reading Notes<small>Next.js · SQLite</small></Link>
             <Nav />
           </header>
           {children}
