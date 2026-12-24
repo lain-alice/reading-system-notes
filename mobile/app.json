@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Reading Notes",
+    "slug": "reading-notes",
+    "version": "1.0.0",
+    "scheme": "readingnotes",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#f3f1ec",
+    "ios": {
+      "bundleIdentifier": "io.github.lainalice.readingnotes",
+      "supportsTablet": false,
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+    },
+    "android": {
+      "package": "io.github.lainalice.readingnotes",
+      "adaptiveIcon": {
+        "backgroundColor": "#f3f1ec",
+        "foregroundImage": "./assets/android-foreground.png"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "@react-native-community/datetimepicker",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#f3f1ec",
+          "image": "./assets/splash.png",
+          "imageWidth": 120,
+          "dark": { "backgroundColor": "#151514", "image": "./assets/splash.png" }
+        }
+      ]
+    ]
+  }
+}

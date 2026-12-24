@@ -12,7 +12,8 @@ reading-notes/
 │   └── notion-seed.json    노션에서 옮긴 기록
 ├── vite-supabase/          ① Vite + React + TypeScript + Supabase
 ├── next-sqlite/            ② Next.js + Node.js + SQLite
-└── desktop/                ①을 Electron 으로 감싼 맥 데스크탑 앱
+├── desktop/                ①을 Electron 으로 감싼 맥 데스크탑 앱
+└── mobile/                 ①과 같은 계정·데이터를 쓰는 React Native(Expo) 앱 → mobile/README.md
 ```
 
 ## 기능 (두 앱 공통)
@@ -180,4 +181,5 @@ Fly.io·Railway·VPS처럼 **디스크가 유지되는 서버**에서 `npm run b
 ```bash
 cp shared/types.ts shared/logic.ts vite-supabase/src/shared/ && cp shared/styles.css vite-supabase/src/styles.css
 cp shared/types.ts shared/logic.ts next-sqlite/shared/ && cp shared/styles.css next-sqlite/app/globals.css
+cp shared/types.ts shared/logic.ts mobile/src/shared/
 ```
