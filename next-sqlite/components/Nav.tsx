@@ -17,15 +17,17 @@ const LINKS = [
   { href: "/notes", label: "기록" },
 ];
 
+// aria-[current=page]: = 지금 보고 있는 페이지의 메뉴일 때만 적용
+const navLink = "border-b-2 border-transparent py-1.5 pointer-coarse:py-2.5 aria-[current=page]:border-ink aria-[current=page]:font-bold aria-[current=page]:no-underline";
 export default function Nav() {
   const pathname = usePathname();
   return (
-    <nav className="nav">
+    <nav className="flex flex-wrap gap-[22px] text-md">
       {LINKS.map((l) => {
         // "/" 는 정확히 같을 때만, 나머지는 하위 주소까지(/books/.. 는 서재에 속하지 않으므로 그대로)
         const active = l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
         return (
-          <Link key={l.href} href={l.href} aria-current={active ? "page" : undefined}>
+          <Link key={l.href} className={navLink} href={l.href} aria-current={active ? "page" : undefined}>
             {l.label}
           </Link>
         );

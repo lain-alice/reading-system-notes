@@ -12,30 +12,32 @@ import { isClosed, taskPeriod } from "@/shared/logic";
 import { moveTask } from "@/app/actions";
 import SubmitButton from "./SubmitButton";
 import TaskDates from "./TaskDates";
+import { btn, ui } from "@/shared/ui";
+import Status from "./Status";
 
 export default function TaskItem({ task, book }: { task: Task; book?: Book }) {
   const closed = isClosed(task);
   return (
-    <div className="task">
-      {book ? <Link className="name" href={`/books/${book.id}`}>{book.title}</Link> : <span className="name">{task.name}</span>}
-      <div className="meta">
+    <div className="border-t border-rule py-3 first-of-type:border-t-0">
+      {book ? <Link className="block font-bold" href={`/books/${book.id}`}>{book.title}</Link> : <span className="block font-bold">{task.name}</span>}
+      <div className="text-xs leading-5 text-gray">
         {book && task.name !== `${book.title} 읽기` && <>{task.name} · </>}
         {taskPeriod(task)}
-        {closed && <> · <span className="status" data-s={task.status}>{task.status}</span></>}
+        {closed && <> · <Status value={task.status} /></>}
       </div>
-      <div className="actions">
+      <div className={ui.actions}>
         {task.status === "할 일" && (
-          <form action={moveTask.bind(null, task.id, "진행중")}><SubmitButton className="btn small primary">읽기 시작</SubmitButton></form>
+          <form action={moveTask.bind(null, task.id, "진행중")}><SubmitButton className={btn("primary", "sm")}>읽기 시작</SubmitButton></form>
         )}
         {task.status === "진행중" && (
           <>
-            <form action={moveTask.bind(null, task.id, "완료")}><SubmitButton className="btn small primary">읽기 완료</SubmitButton></form>
-            <form action={moveTask.bind(null, task.id, "중단")}><SubmitButton className="btn small">그만 읽기</SubmitButton></form>
-            <form action={moveTask.bind(null, task.id, "할 일")}><SubmitButton className="btn small ghost">읽기 전으로</SubmitButton></form>
+            <form action={moveTask.bind(null, task.id, "완료")}><SubmitButton className={btn("primary", "sm")}>읽기 완료</SubmitButton></form>
+            <form action={moveTask.bind(null, task.id, "중단")}><SubmitButton className={btn("line", "sm")}>그만 읽기</SubmitButton></form>
+            <form action={moveTask.bind(null, task.id, "할 일")}><SubmitButton className={btn("ghost", "sm")}>읽기 전으로</SubmitButton></form>
           </>
         )}
         {closed && (
-          <form action={moveTask.bind(null, task.id, "진행중")}><SubmitButton className="btn small ghost">다시 진행중으로</SubmitButton></form>
+          <form action={moveTask.bind(null, task.id, "진행중")}><SubmitButton className={btn("ghost", "sm")}>다시 진행중으로</SubmitButton></form>
         )}
       </div>
       {/* 열고 닫는 상태(useState)가 필요한 부분만 클라이언트 컴포넌트로 떼어 냈습니다.

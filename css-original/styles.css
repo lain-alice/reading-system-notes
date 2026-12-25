@@ -1,0 +1,258 @@
+/* =====================================================================
+   Reading Notes — 공용 스타일시트 (두 프로젝트가 같은 파일을 씁니다)
+
+   디자인 컨셉: "책 + 노트" × 스위스 스타일(International Typographic Style)
+   - 스위스 스타일의 핵심: 엄격한 그리드, 산세리프 한 가족, 왼쪽 정렬,
+     크기와 굵기 대비로만 위계를 만들고 장식은 거의 쓰지 않는다.
+   - 색: 미색 종이(paper) 위에 먹(ink) 하나. 회색은 보조 정보에만.
+   - 구분선: 얇은 선(1px)은 항목 사이, 굵은 선(2~3px)은 섹션의 시작.
+   - "노트" 느낌: 일기·메모 영역에 줄 노트처럼 가로줄 배경을 깐다.
+   - "책" 느낌: 표지는 왼쪽에 검은 책등(spine)이 있는 종이 카드.
+   ===================================================================== */
+
+/* ---------- 1. 디자인 토큰(변수) ----------
+   색·간격·글꼴을 변수로 모아 두면 한 곳만 바꿔도 전체가 바뀐다. */
+:root {
+  --paper: #f3f1ec;        /* 미색 종이: 페이지 배경 */
+  --paper-2: #e8e5de;      /* 한 톤 어두운 종이: 보드 칸, 강조 배경 */
+  --card: #fbfaf7;         /* 카드(표지, 입력칸) 바탕 */
+  --ink: #111111;          /* 먹색: 본문, 굵은 구분선 */
+  --gray: #6f6c66;         /* 보조 글자(날짜, 저자) */
+  --rule: #cdc8be;         /* 얇은 구분선 */
+  --ruled: #dcd7cc;        /* 노트 줄 색 */
+
+  --font: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR",
+          "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-title: "Newsreader", Georgia, serif;
+  --font-body: "Noto Serif KR", "AppleMyungjo", serif;
+  --gutter: clamp(16px, 4vw, 48px);  /* 화면 폭에 따라 늘어나는 좌우 여백 */
+  --line: 28px;                       /* 노트 줄 간격 = 본문 줄 높이 */
+}
+
+/* 다크 모드: 같은 컨셉을 밤에 — 먹지 위에 흰 글씨 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151514; --paper-2: #1f1f1d; --card: #1a1a19;
+    --ink: #eeece7; --gray: #9a968e; --rule: #3a3936; --ruled: #2c2b29;
+  }
+}
+
+/* ---------- 2. 기본값 정리(reset) ---------- */
+* { box-sizing: border-box; min-width: 0; }   /* min-width:0 → 긴 글이 그리드를 밀어내지 않게 */
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/var(--line) var(--font);
+  font-feature-settings: "tnum";               /* 숫자 폭을 고정해 표에서 열이 맞게 */
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3, h4, p { margin: 0; }
+
+/* ---------- 3. 페이지 골격 ---------- */
+.shell { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter) 80px; }
+
+/* 머리글: 왼쪽 워드마크, 오른쪽 내비게이션, 아래 굵은 선 */
+.masthead {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 8px 32px; padding: 28px 0 14px;
+  border-bottom: 3px solid var(--ink);
+}
+.wordmark { font-family: var(--font-title); font-size: 22px; font-weight: 600; letter-spacing: -0.03em; }
+.wordmark small { font-family: var(--font); font-weight: 400; color: var(--gray); margin-left: 10px; font-size: 14px; letter-spacing: 0; }
+.nav { display: flex; gap: 22px; flex-wrap: wrap; font-size: 15px; }
+.nav a { padding: 6px 0; border-bottom: 2px solid transparent; }
+.nav a[aria-current="page"], .nav a.active { border-bottom-color: var(--ink); font-weight: 700; text-decoration: none; }
+
+/* 페이지 제목: 스위스 스타일답게 크게, 촘촘하게 */
+.page-head { padding: 40px 0 24px; border-bottom: 1px solid var(--ink); }
+.page-head h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.02; font-weight: 800; letter-spacing: -0.04em; }
+.page-head p { color: var(--gray); margin-top: 10px; }
+
+/* 섹션: 위쪽 굵은 선 + 작은 제목. "선이 섹션을 연다" */
+.section { margin-top: 48px; }
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  border-top: 2px solid var(--ink); padding-top: 10px; margin-bottom: 16px;
+}
+.section-head h2 { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; }
+.section-head span { color: var(--gray); font-size: 14px; }
+
+/* 12칸 그리드: 스위스 스타일의 뼈대 */
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+.span-8 { grid-column: span 8; }
+.span-4 { grid-column: span 4; }
+@media (max-width: 860px) { .span-8, .span-4 { grid-column: 1 / -1; } }
+
+/* ---------- 4. 큰 숫자(지표) ---------- */
+.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); }
+.figure { padding: 20px 0 18px; border-left: 1px solid var(--rule); padding-left: 16px; }
+.figure:first-child { border-left: 0; padding-left: 0; }
+.figure b { display: block; font-size: clamp(40px, 7vw, 72px); line-height: 1; font-weight: 800; letter-spacing: -0.04em; }
+.figure span { color: var(--gray); font-size: 14px; }
+
+/* ---------- 5. 버튼·입력 ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--ink); background: transparent; border-radius: 0;   /* 둥근 모서리 없음 */
+  font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.btn:hover { background: var(--paper-2); text-decoration: none; }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.primary:hover { opacity: 0.85; }
+.btn.small { min-height: 32px; padding: 0 10px; font-size: 13px; }
+.btn.ghost { border-color: transparent; color: var(--gray); padding: 0 4px; }
+.btn.ghost:hover { color: var(--ink); background: transparent; text-decoration: underline; }
+.btn:disabled { opacity: 0.4; cursor: default; }
+
+.field { display: grid; gap: 4px; }
+.field label { font-size: 13px; color: var(--gray); }
+.field-error { font-size: 13px; color: #b3261e; }
+.field input[aria-invalid="true"] { border-bottom: 2px solid #b3261e; }
+
+/* 비밀번호 칸: 오른쪽 끝에 눈 버튼을 겹쳐 올린다 */
+.pw-input { position: relative; }
+.pw-input input { padding-right: 44px; }
+.pw-input input::-ms-reveal { display: none; }   /* Edge 자체 눈 버튼과 겹치지 않게 */
+.pw-toggle {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 44px;
+  display: grid; place-items: center;
+  background: none; border: 0; color: var(--gray); cursor: pointer;
+}
+.pw-toggle:hover, .pw-toggle[aria-pressed="true"] { color: var(--ink); }
+input, select, textarea {
+  width: 100%; min-height: 42px; padding: 8px 10px;
+  background: var(--card); border: 0; border-bottom: 1px solid var(--ink);   /* 밑줄 한 줄만: 노트에 적는 느낌 */
+  border-radius: 0; font-size: 16px;
+}
+textarea {
+  min-height: calc(var(--line) * 5); resize: vertical; line-height: var(--line);
+  padding: 0 10px;
+  /* 줄 노트: 28px마다 가로줄을 그린다 */
+  background: repeating-linear-gradient(to bottom, var(--card) 0 calc(var(--line) - 1px), var(--ruled) calc(var(--line) - 1px) var(--line));
+  background-attachment: local;
+}
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; align-items: end; }
+.form-stack { display: grid; gap: 12px; }
+
+/* 탭(일기/밑줄/리뷰 선택) */
+.tabs { display: flex; border-bottom: 1px solid var(--ink); margin-bottom: 14px; }
+.tabs button { background: none; border: 0; padding: 8px 14px; cursor: pointer; color: var(--gray); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tabs button[aria-selected="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
+
+/* ---------- 6. 표(서재 목록) ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; font-weight: 600; font-size: 13px; color: var(--gray); padding: 8px 12px 8px 0; border-bottom: 2px solid var(--ink); }
+td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td.num { color: var(--gray); width: 3.5em; }
+td.title a { font-weight: 700; }
+tr:hover td { background: var(--paper-2); }
+
+/* 상태 표시: 색 대신 글자 + 모양(흑백 디자인이므로) */
+.status { font-size: 13px; white-space: nowrap; }
+.status::before { content: "○ "; }
+.status[data-s="진행중"]::before, .status[data-s="대여중"]::before { content: "◐ "; }
+.status[data-s="완료"]::before, .status[data-s="소장"]::before { content: "● "; }
+.status[data-s="중단"]::before, .status[data-s="반납완료"]::before, .status[data-s="정리함"]::before { content: "× "; }
+
+/* 필터(서재 상태별) */
+.filters { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--ink); width: fit-content; max-width: 100%; margin-bottom: 18px; }
+.filters a, .filters button { padding: 6px 12px; font-size: 14px; border: 0; border-right: 1px solid var(--ink); background: none; cursor: pointer; }
+.filters > :last-child { border-right: 0; }
+.filters .on { background: var(--ink); color: var(--paper); text-decoration: none; }
+
+/* ---------- 7. 책 표지 ---------- */
+.cover {
+  aspect-ratio: 2 / 3; background: var(--card);
+  border: 1px solid var(--ink); border-left: 8px solid var(--ink);   /* 검은 책등 */
+  padding: 10% 10% 8%; display: flex; flex-direction: column; justify-content: space-between;
+}
+.cover .t { font-weight: 800; font-size: 15px; line-height: 1.2; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.cover .a { font-size: 12px; color: var(--gray); line-height: 1.3; border-top: 1px solid var(--rule); padding-top: 6px; }
+.cover.lg .t { font-size: 22px; }
+
+/* ---------- 8. 독서 진행 보드(칸반) ---------- */
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.board > div { padding: 12px 14px 16px; border-left: 1px solid var(--rule); }
+.board > div:first-child { border-left: 0; padding-left: 0; }
+.board h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; }
+.board h3 span { color: var(--gray); font-weight: 400; }
+@media (max-width: 700px) {
+  .board { grid-template-columns: minmax(0, 1fr); }
+  .board > div { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
+}
+.task { padding: 12px 0; border-top: 1px solid var(--rule); }
+.task:first-of-type { border-top: 0; }
+.task .name { font-weight: 700; display: block; }
+.task .meta { font-size: 13px; color: var(--gray); line-height: 20px; }
+.task .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.task-dates { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 8px; }
+.task-dates .field { flex: 1 1 130px; min-width: 0; }
+.task-dates input { min-height: 36px; padding: 4px 8px; font-size: 16px; }
+.task-dates .field-error, .task-dates .actions { flex-basis: 100%; margin-top: 0; }
+.empty { color: var(--gray); font-size: 14px; padding: 12px 0; }
+
+/* ---------- 9. 기록(일기·밑줄·리뷰) ---------- */
+.entries { border-top: 1px solid var(--ink); }
+.entry { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) auto; gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.entry .when { font-size: 13px; color: var(--gray); line-height: 20px; }
+.entry .when b { display: block; color: var(--ink); font-weight: 700; }
+.entry .book { font-size: 13px; color: var(--gray); }
+.entry h4 { font-size: 17px; font-weight: 700; }
+.entry h4, .entry p.body, .entry blockquote { font-family: var(--font-body); }
+.entry p.body { white-space: pre-wrap; }
+.entry blockquote { margin: 0; font-size: 19px; line-height: 30px; font-weight: 600; letter-spacing: -0.01em; }
+.entry blockquote::before { content: "“"; }
+.entry blockquote::after { content: "”"; }
+/* 일기는 줄 노트 위에 적힌 것처럼 */
+.entry.journal p.body {
+  background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--line) - 1px), var(--ruled) calc(var(--line) - 1px) var(--line));
+}
+.stars { letter-spacing: 2px; font-size: 14px; }
+@media (max-width: 560px) { .entry { grid-template-columns: minmax(0, 1fr) auto; } .entry .when { grid-column: 1 / -1; } }
+
+/* ---------- 10. 책 상세 ---------- */
+.book-head { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 32px; padding: 32px 0; border-bottom: 1px solid var(--ink); }
+@media (max-width: 560px) { .book-head { grid-template-columns: 110px minmax(0, 1fr); gap: 18px; } }
+.book-head h1 { font-size: clamp(28px, 5vw, 48px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; }
+.props { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); margin: 18px 0; border-top: 1px solid var(--rule); }
+.props dt, .props dd { margin: 0; padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.props dt { color: var(--gray); font-size: 13px; }
+.props select { width: auto; min-height: 34px; padding: 2px 8px; font-size: 15px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- 11. 기타 ---------- */
+.notice { padding: 12px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin: 16px 0; font-size: 14px; }
+.error { color: #b3261e; }
+.muted { color: var(--gray); }
+.center-page { min-height: 100vh; display: grid; place-items: center; padding: var(--gutter); }
+.login { width: min(420px, 100%); border-top: 3px solid var(--ink); padding-top: 16px; }
+.login h1 { font-family: var(--font-title); font-size: 44px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; margin-bottom: 24px; }
+
+/* ---------- 12. 휴대폰(PWA 포함) ---------- */
+/* env(safe-area-inset-*): 노치와 홈 막대가 가리는 만큼의 여백. 컴퓨터에서는 0 */
+.shell {
+  padding-top: env(safe-area-inset-top);
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+  padding-bottom: calc(80px + env(safe-area-inset-bottom));
+}
+/* 손가락으로 누르는 기기에서는 작은 버튼도 충분히 크게 */
+@media (pointer: coarse) {
+  .btn.small { min-height: 40px; }
+  .nav a { padding: 10px 0; }
+}
+@media (max-width: 560px) {
+  /* 필터가 두 줄로 꺾이지 않고 옆으로 밀어서 보게 함 */
+  .filters { overflow-x: auto; flex-wrap: nowrap; }
+  .filters > * { flex: none; min-height: 40px; }
+  /* 서재 표: 번호 칸을 숨겨 제목에 자리를 줌 */
+  .table-wrap th:first-child, .table-wrap td.num { display: none; }
+  .table-wrap th, .table-wrap td { word-break: keep-all; }
+}

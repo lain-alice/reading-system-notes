@@ -8,11 +8,13 @@ reading-notes/
 ├── shared/                 두 앱이 똑같이 쓰는 원본 파일 (각 프로젝트로 복사해서 사용)
 │   ├── types.ts            데이터 타입 (노션 DB 5개 → Book, Task, Review, Quote, Journal)
 │   ├── logic.ts            계산 함수 (보드 나누기, 평균 별점, 지표) = 노션의 롤업·수식
-│   ├── styles.css          디자인 (스위스 스타일 × 책·노트)
+│   ├── styles.css          Tailwind 설정: 색·글꼴·크기 (스위스 스타일 × 책·노트)
+│   ├── ui.ts               반복되는 Tailwind 클래스 묶음 (버튼, 입력칸, 섹션)
 │   └── notion-seed.json    노션에서 옮긴 기록
 ├── vite-supabase/          ① Vite + React + TypeScript + Supabase
 ├── next-sqlite/            ② Next.js + Node.js + SQLite
 ├── desktop/                ①을 Electron 으로 감싼 맥 데스크탑 앱
+├── css-original/           Tailwind 로 바꾸기 전 CSS 와 화면 코드 (비교용, 실행에는 쓰지 않음)
 └── mobile/                 ①과 같은 계정·데이터를 쓰는 React Native(Expo) 앱 → mobile/README.md
 ```
 
@@ -169,6 +171,7 @@ Fly.io·Railway·VPS처럼 **디스크가 유지되는 서버**에서 `npm run b
 
 ## 디자인 메모
 
+- **Tailwind CSS v4:** 화면 코드에 클래스를 직접 적습니다. 바꾸기 전과의 비교는 [css-original/README.md](css-original/README.md)에 있습니다. VS Code 확장 **Tailwind CSS IntelliSense**를 설치하면 자동 완성과 실제 CSS 미리보기가 됩니다.
 - **스위스 스타일:** 12칸 그리드, 산세리프(Pretendard) 한 가족, 왼쪽 정렬, 크기·굵기 대비로만 위계를 만듭니다.
 - **색:** 미색 종이(`#f3f1ec`)와 먹색(`#111`)만 씁니다. 상태도 색 대신 기호(○ ◐ ● ×)로 표시합니다.
 - **구분선:** 굵은 선(2–3px)은 섹션의 시작, 얇은 선(1px)은 항목 사이입니다.
@@ -179,7 +182,7 @@ Fly.io·Railway·VPS처럼 **디스크가 유지되는 서버**에서 `npm run b
 `shared/`를 고친 뒤에는 각 프로젝트로 다시 복사하세요.
 
 ```bash
-cp shared/types.ts shared/logic.ts vite-supabase/src/shared/ && cp shared/styles.css vite-supabase/src/styles.css
-cp shared/types.ts shared/logic.ts next-sqlite/shared/ && cp shared/styles.css next-sqlite/app/globals.css
+cp shared/types.ts shared/logic.ts shared/ui.ts vite-supabase/src/shared/ && cp shared/styles.css vite-supabase/src/styles.css
+cp shared/types.ts shared/logic.ts shared/ui.ts next-sqlite/shared/ && cp shared/styles.css next-sqlite/app/globals.css
 cp shared/types.ts shared/logic.ts mobile/src/shared/
 ```

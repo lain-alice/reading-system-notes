@@ -10,11 +10,12 @@
 "use client";
 
 import { BOOK_STATUSES, type BookStatus } from "@/shared/types";
+import { ui } from "@/shared/ui";
 
 export default function StatusSelect({ value, action }: { value: BookStatus; action: (fd: FormData) => Promise<void> }) {
   return (
     <form key={value} action={action}>
-      <select name="status" aria-label="상태" defaultValue={value} onChange={(e) => e.currentTarget.form?.requestSubmit()}>
+      <select className={ui.selectInline} name="status" aria-label="상태" defaultValue={value} onChange={(e) => e.currentTarget.form?.requestSubmit()}>
         {BOOK_STATUSES.map((s) => <option key={s}>{s}</option>)}
       </select>
     </form>

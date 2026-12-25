@@ -12,6 +12,7 @@ import type { Task } from "@/shared/types";
 import { isClosed, isReversed } from "@/shared/logic";
 import { updateTaskDates } from "@/app/actions";
 import SubmitButton from "./SubmitButton";
+import { btn, ui } from "@/shared/ui";
 
 export default function TaskDates({ task }: { task: Task }) {
   const [open, setOpen] = useState(false);
@@ -29,34 +30,34 @@ export default function TaskDates({ task }: { task: Task }) {
   }
 
   if (!open) {
-    return <div className="actions"><button type="button" className="btn small ghost" onClick={show}>날짜 수정</button></div>;
+    return <div className={ui.actions}><button type="button" className={btn("ghost", "sm")} onClick={show}>날짜 수정</button></div>;
   }
 
   return (
     <form
-      className="task-dates"
+      className="mt-2 flex flex-wrap gap-x-3 gap-y-2"
       action={async (formData) => {
         await updateTaskDates(task.id, formData);
         setOpen(false);
       }}
     >
-      <div className="field">
-        <label htmlFor={`start-${task.id}`}>시작일</label>
-        <input id={`start-${task.id}`} name="start_date" type="date" required={!closed} value={start} onChange={(e) => setStart(e.target.value)} />
+      <div className={`${ui.field} flex-[1_1_130px]`}>
+        <label className={ui.label} htmlFor={`start-${task.id}`}>시작일</label>
+        <input className={ui.inputSmall} id={`start-${task.id}`} name="start_date" type="date" required={!closed} value={start} onChange={(e) => setStart(e.target.value)} />
       </div>
       {closed && (
-        <div className="field">
-          <label htmlFor={`end-${task.id}`}>{task.status === "완료" ? "완료일" : "중단일"}</label>
+        <div className={`${ui.field} flex-[1_1_130px]`}>
+          <label className={ui.label} htmlFor={`end-${task.id}`}>{task.status === "완료" ? "완료일" : "중단일"}</label>
           <input
-            id={`end-${task.id}`} name="end_date" type="date" value={end} aria-invalid={reversed}
+            className={ui.inputSmall} id={`end-${task.id}`} name="end_date" type="date" value={end} aria-invalid={reversed}
             onChange={(e) => setEnd(e.target.value)}
           />
         </div>
       )}
-      {reversed && <p className="field-error" role="alert">시작일보다 빠른 날짜예요.</p>}
-      <div className="actions">
-        <SubmitButton className="btn small primary" disabled={reversed}>저장</SubmitButton>
-        <button type="button" className="btn small ghost" onClick={() => setOpen(false)}>취소</button>
+      {reversed && <p className={`${ui.fieldError} basis-full`} role="alert">시작일보다 빠른 날짜예요.</p>}
+      <div className="flex basis-full flex-wrap gap-1.5">
+        <SubmitButton className={btn("primary", "sm")} disabled={reversed}>저장</SubmitButton>
+        <button type="button" className={btn("ghost", "sm")} onClick={() => setOpen(false)}>취소</button>
       </div>
     </form>
   );

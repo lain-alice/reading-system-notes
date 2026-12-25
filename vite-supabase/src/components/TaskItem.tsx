@@ -8,6 +8,8 @@ import { isClosed, taskPeriod, today } from "../shared/logic";
 import { updateTask } from "../lib/api";
 import { useLibrary } from "../lib/LibraryContext";
 import TaskDates from "./TaskDates";
+import { btn, ui } from "../shared/ui";
+import Status from "./Status";
 
 export default function TaskItem({ task, book }: { task: Task; book?: Book }) {
   const { run, busy } = useLibrary();
@@ -16,31 +18,31 @@ export default function TaskItem({ task, book }: { task: Task; book?: Book }) {
   const move = (patch: Parameters<typeof updateTask>[1]) => run(() => updateTask(task.id, patch));
 
   return (
-    <div className="task">
-      {book ? <Link className="name" to={`/books/${book.id}`}>{book.title}</Link> : <span className="name">{task.name}</span>}
-      <div className="meta">
+    <div className="border-t border-rule py-3 first-of-type:border-t-0">
+      {book ? <Link className="block font-bold" to={`/books/${book.id}`}>{book.title}</Link> : <span className="block font-bold">{task.name}</span>}
+      <div className="text-xs leading-5 text-gray">
         {book && task.name !== `${book.title} 읽기` && <>{task.name} · </>}
         {taskPeriod(task)}
-        {isClosed(task) && <> · <span className="status" data-s={task.status}>{task.status}</span></>}
+        {isClosed(task) && <> · <Status value={task.status} /></>}
       </div>
-      <div className="actions">
+      <div className={ui.actions}>
         {/* 상태에 따라 다른 버튼. && 는 "앞이 참이면 뒤를 그린다"는 JSX 관용구 */}
         {task.status === "할 일" && (
-          <button className="btn small primary" disabled={busy} onClick={() => move({ status: "진행중", start_date: today() })}>읽기 시작</button>
+          <button className={btn("primary", "sm")} disabled={busy} onClick={() => move({ status: "진행중", start_date: today() })}>읽기 시작</button>
         )}
         {task.status === "진행중" && (
           <>
-            <button className="btn small primary" disabled={busy} onClick={() => move({ status: "완료", end_date: today() })}>읽기 완료</button>
-            <button className="btn small" disabled={busy} onClick={() => move({ status: "중단", end_date: today() })}>그만 읽기</button>
+            <button className={btn("primary", "sm")} disabled={busy} onClick={() => move({ status: "완료", end_date: today() })}>읽기 완료</button>
+            <button className={btn("line", "sm")} disabled={busy} onClick={() => move({ status: "중단", end_date: today() })}>그만 읽기</button>
             {/* 아직 읽기 전이니 날짜도 함께 비웁니다. 다시 "읽기 시작"을 누르면 그날 날짜가 들어갑니다 */}
-            <button className="btn small ghost" disabled={busy} onClick={() => move({ status: "할 일", start_date: null, end_date: null })}>읽기 전으로</button>
+            <button className={btn("ghost", "sm")} disabled={busy} onClick={() => move({ status: "할 일", start_date: null, end_date: null })}>읽기 전으로</button>
           </>
         )}
         {isClosed(task) && (
-          <button className="btn small ghost" disabled={busy} onClick={() => move({ status: "진행중", end_date: null })}>다시 진행중으로</button>
+          <button className={btn("ghost", "sm")} disabled={busy} onClick={() => move({ status: "진행중", end_date: null })}>다시 진행중으로</button>
         )}
         {task.status !== "할 일" && !editing && (
-          <button className="btn small ghost" onClick={() => setEditing(true)}>날짜 수정</button>
+          <button className={btn("ghost", "sm")} onClick={() => setEditing(true)}>날짜 수정</button>
         )}
       </div>
       {/* key: 상태가 바뀌면(예: 진행중 → 완료) 폼을 새로 만들어 최신 날짜로 시작하게 함 */}

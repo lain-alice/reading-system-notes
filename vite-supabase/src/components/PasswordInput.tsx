@@ -6,6 +6,7 @@
    ComponentProps<"input"> = <input> 이 받을 수 있는 모든 속성(id, value, onChange …)의 타입.
    Omit 으로 type 만 빼서, 부모가 실수로 type 을 넘겨 이 기능을 덮어쓰지 못하게 합니다. */
 import { useState, type ComponentProps, type MouseEvent } from "react";
+import { ui } from "../shared/ui";
 
 export default function PasswordInput(props: Omit<ComponentProps<"input">, "type">) {
   const [visible, setVisible] = useState(false);
@@ -19,12 +20,12 @@ export default function PasswordInput(props: Omit<ComponentProps<"input">, "type
   }
 
   return (
-    <div className="pw-input">
+    <div className="relative">
       {/* {...props}: 부모가 준 속성을 input 에 그대로 펼쳐 넣기 (value, onChange, required …) */}
-      <input {...props} type={visible ? "text" : "password"} />
+      <input {...props} className={`${ui.input} pr-11 [&::-ms-reveal]:hidden`} type={visible ? "text" : "password"} />
       <button
         type="button" // button 의 기본값은 submit 이라, 이걸 빼면 누를 때 폼이 제출돼 버립니다
-        className="pw-toggle"
+        className="absolute inset-y-0 right-0 grid w-11 cursor-pointer place-items-center text-gray hover:text-ink aria-pressed:text-ink"
         onClick={toggle}
         aria-label={visible ? "비밀번호 숨기기" : "비밀번호 보기"} // 화면 낭독기용 이름
         aria-pressed={visible} // 켜짐/꺼짐 상태가 있는 버튼임을 알려 줌

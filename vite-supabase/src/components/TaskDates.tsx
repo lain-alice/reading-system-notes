@@ -8,6 +8,7 @@ import type { Task } from "../shared/types";
 import { isClosed, isReversed } from "../shared/logic";
 import { updateTask } from "../lib/api";
 import { useLibrary } from "../lib/LibraryContext";
+import { btn, ui } from "../shared/ui";
 
 export default function TaskDates({ task, onClose }: { task: Task; onClose: () => void }) {
   const { run, busy } = useLibrary();
@@ -26,22 +27,22 @@ export default function TaskDates({ task, onClose }: { task: Task; onClose: () =
   }
 
   return (
-    <form className="task-dates" onSubmit={save}>
-      <div className="field">
+    <form className="mt-2 flex flex-wrap gap-x-3 gap-y-2" onSubmit={save}>
+      <div className={`${ui.field} flex-[1_1_130px]`}>
         {/* 한 화면에 작업이 여러 개라 id 가 겹치지 않도록 task.id 를 붙입니다 */}
-        <label htmlFor={`start-${task.id}`}>시작일</label>
-        <input id={`start-${task.id}`} type="date" required={!closed} value={start} onChange={(e) => setStart(e.target.value)} />
+        <label className={ui.label} htmlFor={`start-${task.id}`}>시작일</label>
+        <input className={ui.inputSmall} id={`start-${task.id}`} type="date" required={!closed} value={start} onChange={(e) => setStart(e.target.value)} />
       </div>
       {closed && (
-        <div className="field">
-          <label htmlFor={`end-${task.id}`}>{task.status === "완료" ? "완료일" : "중단일"}</label>
-          <input id={`end-${task.id}`} type="date" value={end} onChange={(e) => setEnd(e.target.value)} aria-invalid={reversed} />
+        <div className={`${ui.field} flex-[1_1_130px]`}>
+          <label className={ui.label} htmlFor={`end-${task.id}`}>{task.status === "완료" ? "완료일" : "중단일"}</label>
+          <input className={ui.inputSmall} id={`end-${task.id}`} type="date" value={end} onChange={(e) => setEnd(e.target.value)} aria-invalid={reversed} />
         </div>
       )}
-      {reversed && <p className="field-error" role="alert">시작일보다 빠른 날짜예요.</p>}
-      <div className="actions">
-        <button className="btn small primary" disabled={busy || reversed}>저장</button>
-        <button type="button" className="btn small ghost" onClick={onClose}>취소</button>
+      {reversed && <p className={`${ui.fieldError} basis-full`} role="alert">시작일보다 빠른 날짜예요.</p>}
+      <div className="flex basis-full flex-wrap gap-1.5">
+        <button className={btn("primary", "sm")} disabled={busy || reversed}>저장</button>
+        <button type="button" className={btn("ghost", "sm")} onClick={onClose}>취소</button>
       </div>
     </form>
   );

@@ -3,9 +3,9 @@ import type { Book } from "@/shared/types";
 
 export default function Cover({ book, large = false }: { book: Book; large?: boolean }) {
   return (
-    <div className={large ? "cover lg" : "cover"} aria-hidden="true">
-      <span className="t">{book.title}</span>
-      <span className="a">{book.author}</span>
+    <div className="flex aspect-2/3 flex-col justify-between border border-l-8 border-ink bg-card px-[10%] pt-[10%] pb-[8%]" aria-hidden="true">
+      <span className={`${large ? "text-2xl" : "text-md"} leading-[1.2] font-extrabold tracking-[-0.02em] wrap-anywhere`}>{book.title}</span>
+      <span className="border-t border-rule pt-1.5 text-2xs leading-[1.3] text-gray">{book.author}</span>
     </div>
   );
 }

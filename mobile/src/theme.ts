@@ -1,5 +1,5 @@
 /* =====================================================================
-   theme.ts — 색 모음. 웹 styles.css 의 CSS 변수(--paper, --ink …)에 해당합니다.
+   theme.ts — 색 모음. 웹 styles.css 의 @theme 변수(--color-paper, --color-ink …)에 해당합니다.
 
    ※ 웹과 다른 점: React Native 에는 CSS 변수와 @media (prefers-color-scheme) 가 없습니다.
      대신 useColorScheme() 훅이 지금 다크 모드인지 알려 주면, 그에 맞는 색을 골라 씁니다.

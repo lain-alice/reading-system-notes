@@ -12,6 +12,12 @@ import { createBook } from "@/app/actions";
 import { BOOK_STATUSES } from "@/shared/types";
 import { averageRating, stars } from "@/shared/logic";
 import SubmitButton from "@/components/SubmitButton";
+import { filterItem, ui } from "@/shared/ui";
+import Status from "@/components/Status";
+
+// 표의 칸마다 반복되는 클래스
+const th = "border-b-2 border-ink py-2 pr-3 text-left text-xs font-semibold text-gray";
+const td = "border-b border-rule py-3 pr-3 align-top";
 
 // Next.js 15+ 에서 searchParams 는 Promise 라서 async 컴포넌트에서 await 합니다.
 export default async function Library({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
@@ -22,21 +28,21 @@ export default async function Library({ searchParams }: { searchParams: Promise<
 
   return (
     <>
-      <header className="page-head">
-        <h1>서재</h1>
-        <p>{lib.books.length}권</p>
+      <header className={ui.pageHead}>
+        <h1 className={ui.pageTitle}>서재</h1>
+        <p className={ui.pageSub}>{lib.books.length}권</p>
       </header>
 
-      <section className="section">
-        <div className="section-head"><h2>책 추가</h2></div>
+      <section className={ui.section}>
+        <div className={ui.sectionHead}><h2 className={ui.sectionTitle}>책 추가</h2></div>
         {/* action 에 서버 액션을 그대로 연결. onSubmit / preventDefault 가 필요 없음 */}
-        <form className="form-row" action={createBook}>
-          <div className="field"><label htmlFor="title">제목</label><input id="title" name="title" required /></div>
-          <div className="field"><label htmlFor="author">저자</label><input id="author" name="author" /></div>
-          <div className="field"><label htmlFor="publisher">출판사</label><input id="publisher" name="publisher" /></div>
-          <div className="field">
-            <label htmlFor="status">상태</label>
-            <select id="status" name="status" defaultValue="소장">
+        <form className={ui.formRow} action={createBook}>
+          <div className={ui.field}><label className={ui.label} htmlFor="title">제목</label><input className={ui.input} id="title" name="title" required /></div>
+          <div className={ui.field}><label className={ui.label} htmlFor="author">저자</label><input className={ui.input} id="author" name="author" /></div>
+          <div className={ui.field}><label className={ui.label} htmlFor="publisher">출판사</label><input className={ui.input} id="publisher" name="publisher" /></div>
+          <div className={ui.field}>
+            <label className={ui.label} htmlFor="status">상태</label>
+            <select className={ui.input} id="status" name="status" defaultValue="소장">
               {BOOK_STATUSES.map((s) => <option key={s}>{s}</option>)}
             </select>
           </div>
@@ -44,35 +50,38 @@ export default async function Library({ searchParams }: { searchParams: Promise<
         </form>
       </section>
 
-      <section className="section">
-        <div className="section-head"><h2>목록</h2><span>{list.length}권</span></div>
-        <div className="filters">
-          <Link href="/library" className={!filter ? "on" : ""}>전체</Link>
+      <section className={ui.section}>
+        <div className={ui.sectionHead}><h2 className={ui.sectionTitle}>목록</h2><span className={ui.sectionNote}>{list.length}권</span></div>
+        <div className={ui.filters}>
+          <Link href="/library" className={filterItem(!filter)}>전체</Link>
           {BOOK_STATUSES.map((s) => (
-            <Link key={s} href={`/library?status=${encodeURIComponent(s)}`} className={filter === s ? "on" : ""}>{s}</Link>
+            <Link key={s} href={`/library?status=${encodeURIComponent(s)}`} className={filterItem(filter === s)}>{s}</Link>
           ))}
         </div>
-        <div className="table-wrap">
-          <table>
+        <div className="overflow-x-auto max-sm:break-keep">
+          <table className="w-full text-md">
             <thead>
-              <tr><th>No.</th><th>제목</th><th>저자</th><th>상태</th><th>평점</th></tr>
+              <tr>
+                <th className={`${th} max-sm:hidden`}>No.</th>
+                {["제목", "저자", "상태", "평점"].map((name) => <th key={name} className={th}>{name}</th>)}
+              </tr>
             </thead>
             <tbody>
               {list.map((b, i) => {
                 const r = averageRating(lib, b.id);
                 return (
-                  <tr key={b.id}>
-                    <td className="num">{String(list.length - i).padStart(3, "0")}</td>
-                    <td className="title"><Link href={`/books/${b.id}`}>{b.title}</Link></td>
-                    <td>{b.author}</td>
-                    <td><span className="status" data-s={b.status}>{b.status}</span></td>
-                    <td className="stars">{r ? stars(r) : ""}</td>
+                  <tr key={b.id} className="hover:bg-paper-2">
+                    <td className={`${td} w-[3.5em] text-gray max-sm:hidden`}>{String(list.length - i).padStart(3, "0")}</td>
+                    <td className={td}><Link className="font-bold" href={`/books/${b.id}`}>{b.title}</Link></td>
+                    <td className={td}>{b.author}</td>
+                    <td className={td}><Status value={b.status} /></td>
+                    <td className={`${td} ${ui.stars}`}>{r ? stars(r) : ""}</td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
-          {list.length === 0 && <p className="empty">해당하는 책이 없어요.</p>}
+          {list.length === 0 && <p className={ui.empty}>해당하는 책이 없어요.</p>}
         </div>
       </section>
     </>

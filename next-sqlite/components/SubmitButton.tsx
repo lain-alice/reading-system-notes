@@ -8,8 +8,9 @@
 
 import { useFormStatus } from "react-dom";
 import type { ReactNode } from "react";
+import { btn } from "@/shared/ui";
 
-export default function SubmitButton({ children, className = "btn primary", confirm, disabled = false }: {
+export default function SubmitButton({ children, className = btn("primary"), confirm, disabled = false }: {
   children: ReactNode;
   className?: string;
   confirm?: string;          // 있으면 누를 때 확인창을 띄움(삭제 버튼용)

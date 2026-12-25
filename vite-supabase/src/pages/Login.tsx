@@ -4,6 +4,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { supabase } from "../lib/supabase";
 import OfflineNotice from "../components/OfflineNotice";
 import PasswordInput from "../components/PasswordInput";
+import { btn, ui } from "../shared/ui";
 
 export default function Login() {
   // "제어 컴포넌트": 입력값을 state에 두고, 입력할 때마다 state를 갱신
@@ -63,17 +64,17 @@ export default function Login() {
   }
 
   return (
-    <div className="center-page">
-      <form className="login form-stack" onSubmit={submit}>
-        <h1>Reading<br />Notes</h1>
+    <div className={ui.centerPage}>
+      <form className={`${ui.loginBox} ${ui.formStack}`} onSubmit={submit}>
+        <h1 className={ui.loginTitle}>Reading<br />Notes</h1>
         <OfflineNotice />
-        <div className="field">
-          <label htmlFor="email">이메일</label>
-          <input id="email" type="email" required autoComplete="email"
+        <div className={ui.field}>
+          <label className={ui.label} htmlFor="email">이메일</label>
+          <input className={ui.input} id="email" type="email" required autoComplete="email"
                  value={email} onChange={(e) => setEmail(e.target.value)} />
         </div>
-        <div className="field">
-          <label htmlFor="pw">비밀번호</label>
+        <div className={ui.field}>
+          <label className={ui.label} htmlFor="pw">비밀번호</label>
           {/* autoComplete: 로그인은 저장된 비밀번호를, 가입은 새 비밀번호 제안을 띄우게 알려 줌 */}
           <PasswordInput id="pw" required minLength={6}
                          autoComplete={isSignup ? "new-password" : "current-password"}
@@ -82,8 +83,8 @@ export default function Login() {
 
         {/* 조건부 렌더링: isSignup 이 true 일 때만 && 오른쪽을 그립니다 */}
         {isSignup && (
-          <div className="field">
-            <label htmlFor="pw2">비밀번호 확인</label>
+          <div className={ui.field}>
+            <label className={ui.label} htmlFor="pw2">비밀번호 확인</label>
             <PasswordInput id="pw2" ref={confirmRef} required autoComplete="new-password"
                            value={passwordConfirm}
                            onChange={(e) => setPasswordConfirm(e.target.value)}
@@ -91,19 +92,19 @@ export default function Login() {
                            aria-invalid={showMismatch}                         // 화면 낭독기에 "잘못된 값" 알림
                            aria-describedby={showMismatch ? "pw2-error" : undefined} />
             {showMismatch && (
-              <p id="pw2-error" className="field-error" role="alert">비밀번호가 일치하지 않습니다.</p>
+              <p id="pw2-error" className={ui.fieldError} role="alert">비밀번호가 일치하지 않습니다.</p>
             )}
           </div>
         )}
 
         {/* type 을 안 쓰면 submit 버튼. 폼 안에 submit 버튼이 있으면 입력칸에서 엔터를 쳐도 제출됩니다 */}
-        <button className="btn primary" disabled={sending}>
+        <button className={btn("primary")} disabled={sending}>
           {sending ? "처리 중…" : isSignup ? "가입하기" : "로그인"}
         </button>
-        <button type="button" className="btn ghost" onClick={toggleMode}>
+        <button type="button" className={btn("ghost")} onClick={toggleMode}>
           {isSignup ? "이미 계정이 있어요" : "처음이면 가입하기"}
         </button>
-        {message && <p className="notice">{message}</p>}
+        {message && <p className={ui.notice}>{message}</p>}
       </form>
     </div>
   );

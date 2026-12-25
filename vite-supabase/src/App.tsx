@@ -22,6 +22,7 @@ import Library from "./pages/Library";
 import BookDetail from "./pages/BookDetail";
 import Notes from "./pages/Notes";
 import Login from "./pages/Login";
+import { ui } from "./shared/ui";
 
 // 주소 ↔ 컴포넌트 표. Layout 이 공통 머리글을 그리고, children 이 그 아래(<Outlet/>)에 들어감
 const router = createBrowserRouter([
@@ -53,9 +54,9 @@ export default function App() {
 
   if (!isConfigured) {
     return (
-      <div className="center-page">
-        <div className="login">
-          <h1>Supabase 설정이 필요해요</h1>
+      <div className={ui.centerPage}>
+        <div className={ui.loginBox}>
+          <h1 className={ui.loginTitle}>Supabase 설정이 필요해요</h1>
           <p>
             <code>.env.example</code> 을 <code>.env</code> 로 복사하고 프로젝트 URL과 anon key를
             넣은 뒤 개발 서버를 다시 시작하세요. 자세한 순서는 README에 있어요.
@@ -64,7 +65,7 @@ export default function App() {
       </div>
     );
   }
-  if (session === undefined) return <div className="center-page muted">불러오는 중…</div>;
+  if (session === undefined) return <div className={`${ui.centerPage} text-gray`}>불러오는 중…</div>;
   if (session === null) return <Login />;
 
   // 로그인한 사람에게만 데이터 보관함과 라우터를 보여줌
