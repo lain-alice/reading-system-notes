@@ -5,6 +5,7 @@
    주소가 바뀌면 React Router가 그 주소에 맞는 컴포넌트로 바꿔 그립니다.
      /            → Dashboard
      /library     → Library
+     /books/new   → NewBook
      /books/:id   → BookDetail  (:id 자리의 값은 useParams()로 꺼냄)
      /notes       → Notes
 
@@ -19,6 +20,7 @@ import { LibraryProvider } from "./lib/LibraryContext";
 import Layout from "./components/Layout";
 import Dashboard from "./pages/Dashboard";
 import Library from "./pages/Library";
+import NewBook from "./pages/NewBook";
 import BookDetail from "./pages/BookDetail";
 import Notes from "./pages/Notes";
 import Login from "./pages/Login";
@@ -32,6 +34,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Dashboard /> },
       { path: "library", element: <Library /> },
+      { path: "books/new", element: <NewBook /> }, // :id 보다 정확히 일치하는 주소가 먼저 선택됨
       { path: "books/:id", element: <BookDetail /> },
       { path: "notes", element: <Notes /> },
     ],

@@ -1,5 +1,5 @@
 /* =====================================================================
-   library.tsx — 서재: 책 추가 + 상태별 필터 + 목록
+   library.tsx — 서재: 새 책 추가 버튼 + 상태별 필터 + 목록
 
    FlatList: 긴 목록용 컴포넌트. 웹처럼 .map() 으로 전부 그리지 않고
    화면에 보이는 줄만 그려서, 책이 수천 권이어도 느려지지 않습니다.
@@ -7,8 +7,7 @@
 import { Link, useRouter } from "expo-router";
 import { useState } from "react";
 import { FlatList, Pressable, View } from "react-native";
-import { Button, Chips, Field, Loading, PageTitle, Screen, Section, T } from "@/components/ui";
-import { addBook } from "@/lib/api";
+import { Button, Chips, Loading, PageTitle, Screen, Section, T } from "@/components/ui";
 import { useLibrary } from "@/lib/LibraryContext";
 import { usePullToRefresh } from "@/lib/usePullToRefresh";
 import { averageRating, stars } from "@/shared/logic";
@@ -20,6 +19,7 @@ const FILTER: { value: BookStatus | "전체"; label: string }[] = [{ value: "전
 
 export default function Library() {
   const c = useColors();
+  const router = useRouter();
   const { lib, error, reload } = useLibrary();
   const [filter, setFilter] = useState<BookStatus | "전체">("전체");
   const refreshControl = usePullToRefresh();
@@ -39,7 +39,7 @@ export default function Library() {
         ListHeaderComponent={
           <>
             <PageTitle title="서재" sub={`${lib.books.length}권`} />
-            <AddBook />
+            <View style={{ marginTop: 20 }}><Button kind="primary" label="새 책 추가" onPress={() => router.push("/books/new")} /></View>
             <Section title="목록" right={`${list.length}권`}>
               <Chips label="상태로 거르기" options={FILTER} value={filter} onChange={setFilter} />
             </Section>
@@ -60,36 +60,5 @@ export default function Library() {
         }}
       />
     </Screen>
-  );
-}
-
-function AddBook() {
-  const router = useRouter();
-  const { run, busy } = useLibrary();
-  const [title, setTitle] = useState("");
-  const [author, setAuthor] = useState("");
-  const [publisher, setPublisher] = useState("");
-  const [status, setStatus] = useState<BookStatus>("소장");
-
-  async function save() {
-    let id = "";
-    const ok = await run(async () => {
-      id = (await addBook({ title: title.trim(), author: author.trim(), publisher: publisher.trim(), status })).id;
-    });
-    if (!ok) return;
-    setTitle(""); setAuthor(""); setPublisher("");
-    router.push(`/books/${id}`); // push: 지금 화면 위에 새 화면을 쌓음(뒤로 가면 서재)
-  }
-
-  return (
-    <Section title="책 추가">
-      <View style={{ gap: 14 }}>
-        <Field label="제목" value={title} onChangeText={setTitle} />
-        <Field label="저자" value={author} onChangeText={setAuthor} />
-        <Field label="출판사" value={publisher} onChangeText={setPublisher} />
-        <Chips label="상태" options={STATUS} value={status} onChange={setStatus} />
-        <Button kind="primary" label="추가" disabled={busy || !title.trim()} onPress={() => void save()} />
-      </View>
-    </Section>
   );
 }

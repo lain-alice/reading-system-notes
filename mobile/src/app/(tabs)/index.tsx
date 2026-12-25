@@ -1,6 +1,6 @@
 /* index.tsx — 대시보드: 지표 3개, 독서 진행, 최근 기록
    계산은 전부 웹과 공유하는 shared/logic.ts 가 합니다. 여기는 그리기만 합니다. */
-import { Link } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { ScrollView, StyleSheet, View } from "react-native";
 import EntryItem from "@/components/EntryItem";
 import TaskItem from "@/components/TaskItem";
@@ -13,6 +13,7 @@ import { useColors } from "@/theme";
 
 export default function Dashboard() {
   const c = useColors();
+  const router = useRouter();
   const { lib, error, reload } = useLibrary();
   const refreshControl = usePullToRefresh();
   if (!lib) return <Screen><Loading error={error} onRetry={() => void reload()} /></Screen>;
@@ -41,10 +42,12 @@ export default function Dashboard() {
           ))}
         </View>
 
+        {/* push: 지금 화면 위에 새 화면을 쌓음(뒤로 가면 대시보드) */}
+        <View style={{ marginTop: 20 }}><Button kind="primary" label="새 책 추가" onPress={() => router.push("/books/new")} /></View>
+
         {lib.books.length === 0 ? (
           <Section title="첫 책을 꽂아 보세요">
-            <T muted>서재에서 책을 추가하면 읽기 작업과 기록이 여기에 모입니다.</T>
-            <Link href="/library" style={{ marginTop: 12 }}><T bold>서재로 가기 →</T></Link>
+            <T muted>책을 추가하면 읽기 작업과 기록이 여기에 모입니다.</T>
           </Section>
         ) : (
           <>

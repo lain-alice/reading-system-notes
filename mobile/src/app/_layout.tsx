@@ -7,6 +7,7 @@
      app/(tabs)/index.tsx     → /          대시보드
      app/(tabs)/library.tsx   → /library   서재
      app/(tabs)/notes.tsx     → /notes     기록
+     app/books/new.tsx        → /books/new 새 책 추가
      app/books/[id].tsx       → /books/아무id   책 상세
    ===================================================================== */
 import { Newsreader_600SemiBold, useFonts } from "@expo-google-fonts/newsreader";

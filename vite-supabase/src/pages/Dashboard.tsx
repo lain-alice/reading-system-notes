@@ -24,8 +24,8 @@ export default function Dashboard() {
     return (
       <section className={ui.pageHead}>
         <h1 className={ui.pageTitle}>첫 책을<br />꽂아 보세요</h1>
-        <p className={ui.pageSub}>서재에서 책을 추가하면 읽기 작업과 기록이 여기에 모입니다.</p>
-        <p className="mt-4"><Link className={btn("primary")} to="/library">서재로 가기</Link></p>
+        <p className={ui.pageSub}>책을 추가하면 읽기 작업과 기록이 여기에 모입니다.</p>
+        <p className="mt-4"><Link className={btn("primary")} to="/books/new">새 책 추가</Link></p>
       </section>
     );
   }
@@ -37,6 +37,7 @@ export default function Dashboard() {
         <Figure value={fig.finishedThisYear} label={`${new Date().getFullYear()}년 완독`} />
         <Figure value={fig.entriesThisMonth} label="이번 달 기록" />
       </section>
+      <p className="mt-6"><Link className={btn("primary")} to="/books/new">새 책 추가</Link></p>
 
       <section className={ui.section}>
         <div className={ui.sectionHead}><h2 className={ui.sectionTitle}>독서 진행</h2><span className={ui.sectionNote}>완료·중단은 최근 한 달</span></div>

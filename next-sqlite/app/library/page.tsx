@@ -8,11 +8,9 @@
    ===================================================================== */
 import Link from "next/link";
 import { getLibrary } from "@/lib/queries";
-import { createBook } from "@/app/actions";
 import { BOOK_STATUSES } from "@/shared/types";
 import { averageRating, stars } from "@/shared/logic";
-import SubmitButton from "@/components/SubmitButton";
-import { filterItem, ui } from "@/shared/ui";
+import { btn, filterItem, ui } from "@/shared/ui";
 import Status from "@/components/Status";
 
 // 표의 칸마다 반복되는 클래스
@@ -28,27 +26,13 @@ export default async function Library({ searchParams }: { searchParams: Promise<
 
   return (
     <>
-      <header className={ui.pageHead}>
-        <h1 className={ui.pageTitle}>서재</h1>
-        <p className={ui.pageSub}>{lib.books.length}권</p>
+      <header className={`${ui.pageHead} flex items-end justify-between gap-4`}>
+        <div>
+          <h1 className={ui.pageTitle}>서재</h1>
+          <p className={ui.pageSub}>{lib.books.length}권</p>
+        </div>
+        <Link className={`${btn("primary")} flex-none`} href="/books/new">새 책 추가</Link>
       </header>
-
-      <section className={ui.section}>
-        <div className={ui.sectionHead}><h2 className={ui.sectionTitle}>책 추가</h2></div>
-        {/* action 에 서버 액션을 그대로 연결. onSubmit / preventDefault 가 필요 없음 */}
-        <form className={ui.formRow} action={createBook}>
-          <div className={ui.field}><label className={ui.label} htmlFor="title">제목</label><input className={ui.input} id="title" name="title" required /></div>
-          <div className={ui.field}><label className={ui.label} htmlFor="author">저자</label><input className={ui.input} id="author" name="author" /></div>
-          <div className={ui.field}><label className={ui.label} htmlFor="publisher">출판사</label><input className={ui.input} id="publisher" name="publisher" /></div>
-          <div className={ui.field}>
-            <label className={ui.label} htmlFor="status">상태</label>
-            <select className={ui.input} id="status" name="status" defaultValue="소장">
-              {BOOK_STATUSES.map((s) => <option key={s}>{s}</option>)}
-            </select>
-          </div>
-          <div><SubmitButton>추가</SubmitButton></div>
-        </form>
-      </section>
 
       <section className={ui.section}>
         <div className={ui.sectionHead}><h2 className={ui.sectionTitle}>목록</h2><span className={ui.sectionNote}>{list.length}권</span></div>

@@ -16,7 +16,7 @@
 
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { redirect, RedirectType } from "next/navigation";
 import { db } from "@/lib/db";
 import { BOOK_STATUSES, TASK_STATUSES, type BookStatus, type EntryKind, type Task, type TaskStatus } from "@/shared/types";
 import { isClosed, isReversed, today } from "@/shared/logic";
@@ -40,7 +40,8 @@ export async function createBook(formData: FormData) {
     BOOK_STATUSES.includes(status) ? status : "소장",
   );
   refresh();
-  redirect(`/books/${id}`);   // 서버에서 "이 주소로 이동하라"고 응답
+  // 서버에서 "이 주소로 이동하라"고 응답. replace: 뒤로 가기를 눌러도 다 쓴 입력 폼으로 돌아가지 않게 함
+  redirect(`/books/${id}`, RedirectType.replace);
 }
 
 // .bind(null, bookId) 로 미리 채운 인자가 앞에 오고, 폼 데이터는 마지막 인자로 들어옵니다.
