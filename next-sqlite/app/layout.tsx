@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <div className="mx-auto max-w-[1240px] pt-[env(safe-area-inset-top)] pr-[max(var(--spacing-gutter),env(safe-area-inset-right))] pb-[calc(80px+env(safe-area-inset-bottom))] pl-[max(var(--spacing-gutter),env(safe-area-inset-left))]">
           <header className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-b-3 border-ink pt-7 pb-3.5">
-                        <Link href="/library" className="font-title text-2xl font-semibold tracking-[-0.03em]">Reading Notes<small className="ml-2.5 font-sans text-sm font-normal tracking-normal text-gray">Next.js · SQLite</small></Link>
+                        <Link href="/library" className="font-title text-2xl font-semibold tracking-[-0.03em] hover:no-underline">Reading Notes<small className="ml-2.5 font-sans text-sm font-normal tracking-normal text-gray">Next.js · SQLite</small></Link>
             <Nav />
           </header>
           {children}
