@@ -18,6 +18,8 @@ reading-notes/
 └── mobile/                 ①과 같은 계정·데이터를 쓰는 React Native(Expo) 앱 → mobile/README.md
 ```
 
+**처음 실행한다면 → [SETUP.md](SETUP.md)** (clone부터 VS Code에서 실행하기까지)
+
 ## 기능 (두 앱 공통)
 
 | 화면 | 내용 |
