@@ -47,7 +47,7 @@ export function PageTitle({ title, sub }: { title: string; sub?: string }) {
   const c = useColors();
   return (
     <View style={[styles.pageTitle, { borderColor: c.ink }]}>
-      <Text accessibilityRole="header" style={{ color: c.ink, fontSize: 38, lineHeight: 46, fontWeight: "800", letterSpacing: -1 }}>{title}</Text>
+      <Text accessibilityRole="header" style={{ color: c.ink, fontSize: 30, lineHeight: 38, fontWeight: "800", letterSpacing: -1 }}>{title}</Text>
       {sub ? <T muted>{sub}</T> : null}
     </View>
   );
