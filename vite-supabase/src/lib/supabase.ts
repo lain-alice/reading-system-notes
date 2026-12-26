@@ -2,7 +2,7 @@
    supabase.ts — Supabase 클라이언트를 한 번만 만들어 앱 전체에서 같이 씁니다.
 
    이 클라이언트가 하는 일
-   - supabase.from('books').select() 같은 호출을 HTTP 요청으로 바꿔 Supabase에 보냄
+   - supabase.from('reading_books').select() 같은 호출을 HTTP 요청으로 바꿔 Supabase에 보냄
    - 로그인 상태(토큰)를 localStorage에 저장하고 요청마다 자동으로 붙임
      → DB의 RLS 정책이 그 토큰으로 "누구의 요청인지" 알아냄
    ===================================================================== */

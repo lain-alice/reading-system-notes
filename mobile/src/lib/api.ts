@@ -26,11 +26,11 @@ function unwrap<T>(res: { data: T | null; error: { message: string } | null }): 
 export async function fetchLibrary(): Promise<Library> {
   // Promise.all: 다섯 요청을 동시에 보내고 모두 끝날 때까지 기다림(차례로 보내면 5배 느림)
   const [books, tasks, reviews, quotes, journal] = await Promise.all([
-    supabase.from("books").select("*").order("created_at", { ascending: false }),
-    supabase.from("tasks").select("*").order("created_at", { ascending: false }),
-    supabase.from("reviews").select("*"),
-    supabase.from("quotes").select("*"),
-    supabase.from("journal").select("*"),
+    supabase.from("reading_books").select("*").order("created_at", { ascending: false }),
+    supabase.from("reading_tasks").select("*").order("created_at", { ascending: false }),
+    supabase.from("reading_reviews").select("*"),
+    supabase.from("reading_quotes").select("*"),
+    supabase.from("reading_journal").select("*"),
   ]);
   // RLS 덕분에 where user_id = ... 를 쓰지 않아도 내 행만 돌아옵니다.
   return {
@@ -48,34 +48,34 @@ export type BookInput = Pick<Book, "title" | "author" | "publisher" | "status">;
 
 export async function addBook(input: BookInput): Promise<Book> {
   // .select().single(): 방금 넣은 행을 돌려받음(새 id를 알아야 상세 페이지로 이동 가능)
-  return unwrap(await supabase.from("books").insert(input).select().single()) as Book;
+  return unwrap(await supabase.from("reading_books").insert(input).select().single()) as Book;
 }
 
 export async function updateBook(id: string, patch: Partial<BookInput>) {
-  unwrap(await supabase.from("books").update(patch).eq("id", id));
+  unwrap(await supabase.from("reading_books").update(patch).eq("id", id));
 }
 
 export async function deleteBook(id: string) {
   // 연결된 작업·기록은 schema.sql 의 "on delete cascade" 때문에 DB가 함께 지웁니다.
-  unwrap(await supabase.from("books").delete().eq("id", id));
+  unwrap(await supabase.from("reading_books").delete().eq("id", id));
 }
 
 /* ---------- 읽기 작업 ---------- */
 export async function addTask(bookId: string, name: string) {
-  unwrap(await supabase.from("tasks").insert({ book_id: bookId, name }));
+  unwrap(await supabase.from("reading_tasks").insert({ book_id: bookId, name }));
 }
 
 export async function updateTask(id: string, patch: Partial<Pick<Task, "status" | "start_date" | "end_date">>) {
-  unwrap(await supabase.from("tasks").update(patch).eq("id", id));
+  unwrap(await supabase.from("reading_tasks").update(patch).eq("id", id));
 }
 
 export async function deleteTask(id: string) {
-  unwrap(await supabase.from("tasks").delete().eq("id", id));
+  unwrap(await supabase.from("reading_tasks").delete().eq("id", id));
 }
 
 /* ---------- 일기·밑줄·리뷰 ----------
    세 종류가 테이블만 다르고 다루는 방식은 같아서, kind → 테이블 이름 표를 두고 함수 하나로 처리 */
-const TABLE: Record<EntryKind, string> = { journal: "journal", quote: "quotes", review: "reviews" };
+const TABLE: Record<EntryKind, string> = { journal: "reading_journal", quote: "reading_quotes", review: "reading_reviews" };
 
 export async function addEntry(kind: EntryKind, values: Record<string, string | number>) {
   unwrap(await supabase.from(TABLE[kind]).insert(values));
